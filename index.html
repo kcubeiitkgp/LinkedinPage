@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -19,298 +19,126 @@
     body {
       font-family: 'Inter', sans-serif;
       background: #0f172a;
-      color: white;
+      color: #f8fafc;
       min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .bg {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      z-index: -1;
-    }
-
-    .blob {
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      filter: blur(100px);
-      opacity: .28;
-    }
-
-    .blob1 {
-      background: #3b82f6;
-      top: -150px;
-      left: -120px;
-    }
-
-    .blob2 {
-      background: #8b5cf6;
-      bottom: -150px;
-      right: -120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
     }
 
     .container {
-      width: min(1000px, 90%);
-      margin: auto;
-      padding: 70px 0 50px;
+      width: min(860px, 100%);
     }
 
     .hero {
-      max-width: 780px;
-      margin: auto;
       text-align: center;
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 9px 16px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px;
-      background: rgba(255,255,255,.05);
-      color: #cbd5e1;
-      font-size: 13px;
-      margin-bottom: 28px;
-    }
-
-    .intro {
-      font-size: clamp(24px, 4vw, 34px);
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 10px;
-    }
-
-    .name {
-      background: linear-gradient(to right,#60a5fa,#a78bfa);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-bottom: 48px;
     }
 
     .credentials {
       color: #94a3b8;
-      font-size: 15px;
-      margin-bottom: 38px;
-    }
-
-    .story {
-      max-width: 680px;
-      margin: 0 auto 42px;
-      color: #cbd5e1;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-
-    .story p {
-      margin-bottom: 12px;
-    }
-
-    .story strong {
-      color: white;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(42px, 7vw, 68px);
-      line-height: 1.05;
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 800;
-      letter-spacing: -2px;
-      margin-bottom: 22px;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
     }
 
     .gradient {
-      background: linear-gradient(to right,#60a5fa,#a78bfa);
+      background: linear-gradient(to right, #60a5fa, #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      max-width: 650px;
-      margin: auto;
+    .bio {
+      max-width: 560px;
+      margin: 0 auto;
       color: #cbd5e1;
-      font-size: 17px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 65px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
     }
 
     .card {
       display: block;
       text-decoration: none;
-      color: white;
-      background: rgba(255,255,255,.055);
-      border: 1px solid rgba(255,255,255,.09);
-      border-radius: 22px;
-      padding: 27px;
-      transition: .25s ease;
-      backdrop-filter: blur(12px);
+      color: inherit;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(255,255,255,.22);
-      background: rgba(255,255,255,.08);
-    }
-
-    .number {
-      color: #64748b;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 20px;
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .card h3 {
-      font-size: 19px;
-      margin-bottom: 9px;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
 
     .card p {
       color: #94a3b8;
-      line-height: 1.55;
       font-size: 14px;
+      line-height: 1.5;
     }
 
-    .footer {
-      margin-top: 65px;
-      text-align: center;
-      color: #64748b;
-      font-size: 13px;
-    }
-
-    @media(max-width: 750px) {
+    @media (max-width: 640px) {
       .cards {
         grid-template-columns: 1fr;
-      }
-
-      .container {
-        padding-top: 50px;
-      }
-
-      h1 {
-        letter-spacing: -1px;
       }
     }
   </style>
 </head>
 
 <body>
-
-  <div class="bg">
-    <div class="blob blob1"></div>
-    <div class="blob blob2"></div>
-  </div>
-
   <main class="container">
-
     <section class="hero">
-
-      <div class="tag">Career Guidance • Mentorship • Referrals</div>
-
-      <p class="intro">
-        Hi, I'm <span class="name">Kaustubh</span>.
+      <p class="credentials">J.P. Morgan • Ex-American Express • IIT Kharagpur</p>
+      <h1>Hi, I'm <span class="gradient">Kaustubh</span>.</h1>
+      <p class="bio">
+        Practical career guidance on job searches, interviews, and switches across finance, data science, and analytics.
       </p>
-
-      <p class="credentials">
-        J.P. Morgan • Ex-American Express • IIT Kharagpur
-      </p>
-
-      <div class="story">
-        <p>
-          As a fresher, I was confused too. I tried different things,
-          made mistakes, and learned through trial and error.
-        </p>
-
-        <p>
-          I eventually landed <strong>4 full-time offers</strong>, joined
-          <strong>American Express</strong>, and now work at
-          <strong>J.P. Morgan</strong>.
-        </p>
-
-        <p>
-          Since then, I've been helping <strong>students and working professionals</strong>
-          navigate job searches, interviews, career switches and referrals.
-        </p>
-      </div>
-
-      <h1>
-        Helping You Navigate<br>
-        <span class="gradient">Your Career</span>
-      </h1>
-
-      <p class="subtitle">
-        Practical guidance based on things I've actually tried, learned,
-        and experienced, so you can avoid some of the mistakes I made.
-      </p>
-
     </section>
 
-        <section class="cards">
-
-      <a
-        class="card"
-        href="https://kcubeiitkgp.github.io/LinkedinMentor/"
-        target="_blank"
-      >
-        <div class="number">01</div>
+    <section class="cards">
+      <a class="card" href="https://kcubeiitkgp.github.io/LinkedinMentor/" target="_blank" rel="noopener noreferrer">
         <h3>1:1 Mentorship</h3>
-        <p>
-          Get 1:1 guidance on job applications, interviews,
-          career switches, finance, data science and analytics.
-        </p>
+        <p>Personalized guidance on applications, interviews, and career transitions.</p>
       </a>
 
-          
-<a
-  class="card"
-  href="https://topmate.io/kaustubh_kcube/2368904"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <div class="number">02</div>
-  <h3>Mock Interviews</h3>
-  <p>
-    Prepare for your next interview with realistic mock sessions,
-    actionable feedback, and guidance based on experience interviewing
-    at 25+ companies and cracking 6+ offers.
-  </p>
-</a>
-        
+      <a class="card" href="https://topmate.io/kaustubh_kcube/2368904" target="_blank" rel="noopener noreferrer">
+        <h3>Mock Interviews</h3>
+        <p>Realistic practice sessions with actionable feedback from 25+ interviews.</p>
+      </a>
 
-      <a
-        class="card"
-        href="https://topmate.io/kaustubh_kcube"
-        target="_blank"
-      >
-        <div class="number">03</div>
+      <a class="card" href="https://topmate.io/kaustubh_kcube" target="_blank" rel="noopener noreferrer">
         <h3>Free Resources</h3>
-        <p>
-          Free guides, templates, career insights and practical
-          resources I've created to help you get ahead.
-        </p>
+        <p>Guides, templates, and insights to help you prepare.</p>
       </a>
 
-      <a
-        class="card"
-        href="https://forms.gle/5BEZ8eD9pNW2zfwt7"
-        target="_blank"
-      >
-        <div class="number">04</div>
+      <a class="card" href="https://forms.gle/5BEZ8eD9pNW2zfwt7" target="_blank" rel="noopener noreferrer">
         <h3>J.P. Morgan Referrals</h3>
-        <p>
-          Found a relevant J.P. Morgan opportunity?
-          Check the requirements and submit a referral request.
-        </p>
+        <p>Check eligibility and submit a referral request for open roles.</p>
       </a>
-
     </section>
-
   </main>
-
 </body>
 </html>
